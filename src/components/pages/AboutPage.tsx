@@ -1,7 +1,6 @@
 import React from 'react';
-import { ShieldCheck, Target, HeartHandshake, Sprout, Terminal, Globe, ArrowRight } from 'lucide-react';
+import { ArrowRight, Globe2, Handshake, Leaf, ShieldCheck } from 'lucide-react';
 import { useData } from '../../context/DataContext';
-import { PageBackdrop } from '../common/PageBackdrop';
 import { getAssetUrl } from '../../utils/assets';
 
 interface AboutPageProps {
@@ -9,157 +8,89 @@ interface AboutPageProps {
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
-  const { settings, businesses } = useData();
+  const { settings } = useData();
 
   return (
-    <div className="relative pt-28 pb-24 min-h-screen overflow-hidden">
-      {/* Thematic Background Photography with Ambient Lighting */}
-      <PageBackdrop
-        imageUrl="/assets/hero_tchuki_agricultural_tech_1792796707277.jpg"
-        alt="About Tchuki Corporate Ecosystem"
-        lighting="hybrid"
-        opacityClass="opacity-45 dark:opacity-35"
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Page Hero */}
-        <div className="max-w-3xl space-y-4 mb-16">
-          <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest font-mono">
-            About {settings.parent_brand}
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight font-heading">
-            One Vision. Multiple Practical Opportunities.
-          </h1>
-          <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
-            Tchuki is a diversified, forward-looking business group founded in Malawi. We unite agricultural production with modern digital engineering to build sustainable, high-impact enterprises.
-          </p>
-        </div>
-
-        {/* Corporate Philosophy */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
-          <div className="lg:col-span-6 space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-heading">
-              Rooted in the Soil. Powered by Technology.
-            </h2>
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
-              We reject the false divide between foundational real-economy production and cutting-edge digital execution. Emerging economies cannot thrive on pure digital services alone, nor can modern agriculture achieve food security without data systems, smart logistics, and scalable distribution.
+    <div className="pt-[76px]">
+      <section className="bg-[#F5F7F5]">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1D6845]">About Tchuki Group</p>
+            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-[#18251E] sm:text-5xl">
+              One vision. Practical progress for people and business.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-[#69756D]">
+              Tchuki is a diversified business group founded in Malawi, bringing together agriculture, technology and creative capability to turn promising ideas into lasting impact.
             </p>
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
-              Through Tchuki Farms, we restore soils and support growers with BioKash Organic inputs and climate-smart irrigation. Through Tchuki Digital, we equip institutions and businesses with software, AI workflows, and creative systems that streamline real-world commerce.
-            </p>
-
-            <div className="pt-2 flex items-center gap-4 text-xs font-mono text-emerald-700 dark:text-emerald-400">
-              <span className="flex items-center gap-1.5 font-semibold">
-                <Globe className="w-4 h-4" />
-                <span>Malawi Headquarters</span>
-              </span>
-              <span>·</span>
-              <span className="text-slate-600 dark:text-slate-400">Regional & Global Reach</span>
-            </div>
+            <button
+              onClick={() => onNavigate('businesses')}
+              className="mt-8 inline-flex min-h-12 items-center gap-3 bg-[#103D2B] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1D6845]"
+            >
+              Meet our businesses <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
-
-          <div className="lg:col-span-6 relative">
-            <div className="rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl relative">
-              <img
-                src={getAssetUrl('/assets/aistudio/Tchuki_Corporate_Ecosystem_UI_Montage_628ed48e.png')}
-                alt="Tchuki Group Ecosystem Montage"
-                className="w-full h-auto object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-700 text-xs text-slate-200">
-                "Growing Ideas. Building Businesses. Creating Impact." — Tchuki Group Motto
-              </div>
+          <div className="relative min-h-[320px] overflow-hidden sm:min-h-[440px]">
+            <img
+              src={getAssetUrl('/assets/tchuki_farms_field_1792796708179.webp')}
+              alt="Cultivated fields representing Tchuki Group's work in agriculture"
+              width="1200"
+              height="800"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute bottom-0 left-0 max-w-sm border-l-4 border-[#C6A15B] bg-white p-5 sm:p-7">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#69756D]">Our purpose</p>
+              <p className="mt-2 text-xl font-bold leading-snug text-[#103D2B]">Growing ideas into outcomes that strengthen communities.</p>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Core Values Bento Grid */}
-        <div className="mb-24">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest font-mono">
-              Operating Principles
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white font-heading mt-1">
-              What Drives Our Group
+      <section className="bg-white py-16 sm:py-24">
+        <div className="mx-auto grid max-w-[1280px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.8fr] lg:gap-24">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1D6845]">How we work</p>
+            <h2 className="mt-4 max-w-2xl text-3xl font-extrabold leading-tight text-[#18251E] sm:text-4xl">
+              Rooted in real needs. Built to create durable value.
             </h2>
+            <p className="mt-6 text-base leading-8 text-[#69756D]">
+              We bring foundational industries and modern digital tools together. Tchuki Farms supports farmers with agricultural inputs, livestock, seedlings and practical advisory. Tchuki Digital and Tchuki Media House help organisations communicate clearly, modernise operations and reach more customers.
+            </p>
+            <p className="mt-5 text-base leading-8 text-[#69756D]">
+              Each venture is grounded in local knowledge and a commitment to reliable delivery. From Malawi, we work with businesses, institutions and partners across the region and beyond.
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-7 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-3 backdrop-blur-md shadow-xl shadow-slate-200/50 dark:shadow-none">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 border border-emerald-300 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
-                <Target className="w-5 h-5" />
+          <div className="border-t border-[#DCE3DD]">
+            {[
+              { icon: Leaf, title: 'Practical innovation', copy: 'Useful products and services shaped around real challenges.' },
+              { icon: ShieldCheck, title: 'Reliable execution', copy: 'Thoughtful delivery, clear communication and quality at every step.' },
+              { icon: Handshake, title: 'Shared progress', copy: 'Long-term relationships that create opportunity for communities and partners.' },
+            ].map(({ icon: Icon, title, copy }, index) => (
+              <div key={title} className="grid grid-cols-[48px_1fr] gap-4 border-b border-[#DCE3DD] py-6">
+                <span className="text-sm font-bold text-[#C6A15B]">0{index + 1}</span>
+                <div>
+                  <Icon className="h-5 w-5 text-[#1D6845]" aria-hidden="true" />
+                  <h3 className="mt-3 text-lg font-bold text-[#18251E]">{title}</h3>
+                  <p className="mt-1 leading-7 text-[#69756D]">{copy}</p>
+                </div>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white font-heading">Practical Solutions</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                We develop products and software that solve concrete local bottlenecks rather than theoretical exercises. Every initiative must demonstrate measurable utility.
-              </p>
-            </div>
-
-            <div className="p-7 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-3 backdrop-blur-md shadow-xl shadow-slate-200/50 dark:shadow-none">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 border border-blue-300 dark:border-blue-800/40 text-blue-700 dark:text-blue-400 flex items-center justify-center">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white font-heading">Disciplined Execution</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                Trust is built on consistency. We maintain verified standards across fertilizer testing, software quality assurance, and customer fulfillment.
-              </p>
-            </div>
-
-            <div className="p-7 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-3 backdrop-blur-md shadow-xl shadow-slate-200/50 dark:shadow-none">
-              <div className="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-950 border border-teal-300 dark:border-teal-800/40 text-teal-700 dark:text-teal-400 flex items-center justify-center">
-                <HeartHandshake className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white font-heading">Long-Term Impact</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                Whether rehabilitating depleted farming soils or automating business operations, our investments are designed to compound value over years.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        {/* Group Synergy Callout */}
-        <div className="p-8 sm:p-12 rounded-3xl bg-white/95 dark:bg-gradient-to-br dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-xl backdrop-blur-md">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white font-heading">
-                Explore Our Active Ventures
-              </h3>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                Learn more about how Tchuki Farms and Tchuki Digital are leading innovation in their respective sectors.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <button
-                  onClick={() => onNavigate('business-detail', 'tchuki-farms')}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer transition-all shadow-sm"
-                >
-                  <Sprout className="w-4 h-4" />
-                  <span>Tchuki Farms Profile</span>
-                </button>
-                <button
-                  onClick={() => onNavigate('business-detail', 'tchuki-digital')}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer transition-all shadow-sm"
-                >
-                  <Terminal className="w-4 h-4" />
-                  <span>Tchuki Digital Profile</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-300 space-y-2 font-mono">
-              <div className="text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">
-                Corporate Inquiries
-              </div>
-              <div>Telephone: {settings.contact_phone}</div>
-              <div>Email: {settings.contact_email}</div>
-              <div className="pt-2 text-slate-500">
-                Official registration & brand identity under TCHUKI GROUP.
-              </div>
-            </div>
+      <section className="bg-[#103D2B] py-12 text-white sm:py-16">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C6A15B]">Malawi · Regional · Global</p>
+            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">A group built to move good ideas forward.</h2>
+          </div>
+          <div className="flex items-center gap-3 text-sm text-white/75">
+            <Globe2 className="h-5 w-5 text-[#C6A15B]" />
+            <span>{settings.primary_market}</span>
           </div>
         </div>
-
-      </div>
+      </section>
     </div>
   );
 };

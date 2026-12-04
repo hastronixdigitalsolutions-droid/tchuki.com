@@ -48,7 +48,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onNavigate }
               {/* Center to Left (Farms) */}
               <path
                 d="M 500 230 C 400 230, 300 200, 200 200"
-                stroke={activeBusiness?.slug === farms?.slug ? '#10b981' : '#1e293b'}
+                stroke={activeBusiness?.slug === farms?.slug ? '#1D6845' : '#C8D1CA'}
                 strokeWidth={activeBusiness?.slug === farms?.slug ? '3' : '1.5'}
                 strokeDasharray={activeBusiness?.slug === farms?.slug ? 'none' : '4 4'}
                 className="transition-all duration-300"
@@ -56,7 +56,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onNavigate }
               {/* Center to Right (Digital) */}
               <path
                 d="M 500 230 C 600 230, 700 200, 800 200"
-                stroke={activeBusiness?.slug === digital?.slug ? '#3b82f6' : '#1e293b'}
+                stroke={activeBusiness?.slug === digital?.slug ? '#1D6845' : '#C8D1CA'}
                 strokeWidth={activeBusiness?.slug === digital?.slug ? '3' : '1.5'}
                 strokeDasharray={activeBusiness?.slug === digital?.slug ? 'none' : '4 4'}
                 className="transition-all duration-300"
@@ -64,19 +64,19 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onNavigate }
               {/* Center to Bottom nodes */}
               <path
                 d="M 500 280 C 500 340, 260 380, 260 410"
-                stroke="#1e293b"
+                stroke="#C8D1CA"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
               <path
                 d="M 500 280 C 500 350, 500 380, 500 410"
-                stroke="#1e293b"
+                stroke="#C8D1CA"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
               <path
                 d="M 500 280 C 500 340, 740 380, 740 410"
-                stroke="#1e293b"
+                stroke="#C8D1CA"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />

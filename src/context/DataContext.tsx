@@ -28,8 +28,18 @@ const STORAGE_KEY = 'tchuki_corporate_storage_v2';
 const LEGACY_ASSET_URLS: Record<string, string> = {
   '/assets/tchuki_farms_logo.svg': '/assets/tchuki_farms_logo.jpg',
   '/assets/tchuki_digital_logo.svg': '/assets/tchuki_digital_logo.png',
-  '/assets/biokash_50kg_bag_packshot_1792798452301.jpg': '/assets/biokash_50kg_bag.png',
-  '/assets/biokash_fertilizer_pack_1792796708484.jpg': '/assets/biokash_50kg_bag.png',
+  '/assets/hero_tchuki_agricultural_tech_1792796707277.jpg': '/assets/hero_tchuki_agricultural_tech_1792796707277.webp',
+  '/assets/tchuki_farms_field_1792796708179.jpg': '/assets/tchuki_farms_field_1792796708179.webp',
+  '/assets/tchuki_digital_studio_1792796708817.jpg': '/assets/tchuki_digital_studio_1792796708817.webp',
+  '/assets/tchuki_farms_seedlings_nursery_1792798452384.jpg': '/assets/tchuki_farms_seedlings_nursery_1792798452384.webp',
+  '/assets/tchuki-farms-livestock.jpg': '/assets/tchuki-farms-livestock.webp',
+  '/assets/tchuki-farms-input-outreach.jpg': '/assets/tchuki-farms-input-outreach.webp',
+  '/assets/tchuki-farms-tree-seedling-distribution.jpg': '/assets/tchuki-farms-tree-seedling-distribution.webp',
+  '/assets/biokash_50kg_bag.png': '/assets/biokash_50kg_bag.webp',
+  '/assets/biokash_50kg_bag_packshot_1792798452301.jpg': '/assets/biokash_50kg_bag_packshot_1792798452301.webp',
+  '/assets/biokash_fertilizer_pack_1792796708484.jpg': '/assets/biokash_fertilizer_pack_1792796708484.webp',
+  '/assets/aistudio/Tchuki_Corporate_Ecosystem_UI_Montage_628ed48e.png': '/assets/aistudio/Tchuki_Corporate_Ecosystem_UI_Montage_628ed48e.webp',
+  '/assets/aistudio/Tchuki_Group_Eco-Tech_Logo_b371a75d.png': '/assets/aistudio/Tchuki_Group_Eco-Tech_Logo_b371a75d.webp',
 };
 
 const LEGACY_FARM_SUMMARY =
@@ -60,6 +70,35 @@ export const normalizeAssetUrl = (url: string) => {
   return getAssetUrl(mapped);
 };
 export const normalizeAssetUrls = (urls: string[]) => [...new Set(urls.map(normalizeAssetUrl))];
+
+const optimizedInitialBusinesses = initialBusinesses.map((business) => ({
+  ...business,
+  logo_url: normalizeAssetUrl(business.logo_url),
+  cover_image_url: normalizeAssetUrl(business.cover_image_url),
+}));
+const optimizedInitialServices = initialServices.map((service) => ({
+  ...service,
+  image_url: service.image_url ? normalizeAssetUrl(service.image_url) : service.image_url,
+}));
+const optimizedInitialProducts = initialProducts.map((product) => ({
+  ...product,
+  image_urls: normalizeAssetUrls(product.image_urls),
+}));
+const optimizedInitialProjects = initialProjects.map((project) => ({
+  ...project,
+  cover_image_url: normalizeAssetUrl(project.cover_image_url),
+  before_image_url: project.before_image_url ? normalizeAssetUrl(project.before_image_url) : project.before_image_url,
+  after_image_url: project.after_image_url ? normalizeAssetUrl(project.after_image_url) : project.after_image_url,
+  gallery_urls: normalizeAssetUrls(project.gallery_urls),
+}));
+const optimizedInitialArticles = initialArticles.map((article) => ({
+  ...article,
+  cover_image_url: normalizeAssetUrl(article.cover_image_url),
+}));
+const optimizedInitialMediaAssets = initialMediaAssets.map((asset) => ({
+  ...asset,
+  url: normalizeAssetUrl(asset.url),
+}));
 
 function appendMissingBySlug<T extends { slug: string }>(savedItems: T[], defaultItems: T[]) {
   const savedSlugs = new Set(savedItems.map((item) => item.slug));
@@ -133,7 +172,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
             ...business,
             slogan: isFarms ? farmDefaults?.slogan || business.slogan : business.slogan,
             logo_url: normalizeAssetUrl(business.logo_url),
-            cover_image_url: isFarms ? farmDefaults?.cover_image_url || business.cover_image_url : normalizeAssetUrl(business.cover_image_url),
+            cover_image_url: normalizeAssetUrl(
+              isFarms ? farmDefaults?.cover_image_url || business.cover_image_url : business.cover_image_url
+            ),
             short_description: isFarms ? farmDefaults?.short_description || business.short_description : business.short_description,
             full_description: isFarms ? farmDefaults?.full_description || business.full_description : business.full_description,
             features: isFarms
@@ -141,12 +182,12 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
               : business.features,
           };
         })
-      : initialBusinesses;
+      : optimizedInitialBusinesses;
   });
 
   const [services, setServices] = useState<BusinessService[]>(() => {
     const saved = localStorage.getItem(`${STORAGE_KEY}_services`);
-    if (!saved) return initialServices;
+    if (!saved) return optimizedInitialServices;
 
     const savedServices = (JSON.parse(saved) as BusinessService[]).map((service) => ({
       ...service,
@@ -157,22 +198,22 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           ? initialServices.find((item) => item.slug === service.slug)?.description || service.description
           : service.description,
     }));
-    return appendMissingBySlug(savedServices, initialServices);
+    return appendMissingBySlug(savedServices, optimizedInitialServices);
   });
 
   const [products, setProducts] = useState<Product[]>(() => {
     const saved = localStorage.getItem(`${STORAGE_KEY}_products`);
-    if (!saved) return initialProducts;
+    if (!saved) return optimizedInitialProducts;
     const savedProducts = (JSON.parse(saved) as Product[]).map((product) => ({
       ...product,
       image_urls: normalizeAssetUrls(product.image_urls),
     }));
-    return appendMissingBySlug(savedProducts, initialProducts);
+    return appendMissingBySlug(savedProducts, optimizedInitialProducts);
   });
 
   const [projects, setProjects] = useState<Project[]>(() => {
     const saved = localStorage.getItem(`${STORAGE_KEY}_projects`);
-    if (!saved) return initialProjects;
+    if (!saved) return optimizedInitialProjects;
 
     const savedProjects = (JSON.parse(saved) as Project[]).map((project) => {
       const isBioKashGarden = project.slug === 'community-biokash-demonstration-plots';
@@ -204,19 +245,22 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           ? normalizeAssetUrl(project.after_image_url)
           : project.after_image_url,
         gallery_urls: isBioKashGarden
-          ? ['/assets/biokash-maize-garden.jpg', '/assets/biokash_50kg_bag.png']
+          ? ['/assets/biokash-maize-garden.jpg', '/assets/biokash_50kg_bag.webp']
           : normalizeAssetUrls(project.gallery_urls),
         metrics: isBioKashGarden && hasLegacyBioKashMetrics ? undefined : project.metrics,
       };
     });
-    return appendMissingBySlug(savedProjects, initialProjects);
+    return appendMissingBySlug(savedProjects, optimizedInitialProjects);
   });
 
   const [articles, setArticles] = useState<Article[]>(() => {
     const saved = localStorage.getItem(`${STORAGE_KEY}_articles`);
-    if (!saved) return initialArticles;
-    const savedArticles = JSON.parse(saved) as Article[];
-    return appendMissingBySlug(savedArticles, initialArticles);
+    if (!saved) return optimizedInitialArticles;
+    const savedArticles = (JSON.parse(saved) as Article[]).map((article) => ({
+      ...article,
+      cover_image_url: normalizeAssetUrl(article.cover_image_url),
+    }));
+    return appendMissingBySlug(savedArticles, optimizedInitialArticles);
   });
 
   const [testimonials, setTestimonials] = useState<Testimonial[]>(() => {
@@ -236,14 +280,14 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const [media] = useState<MediaAsset[]>(() => {
     const saved = localStorage.getItem(`${STORAGE_KEY}_media`);
-    if (!saved) return initialMediaAssets;
+    if (!saved) return optimizedInitialMediaAssets;
 
     const savedMedia = (JSON.parse(saved) as MediaAsset[]).map((asset) => ({
       ...asset,
       url: normalizeAssetUrl(asset.url),
     }));
     const savedUrls = new Set(savedMedia.map((asset) => asset.url));
-    return [...savedMedia, ...initialMediaAssets.filter((asset) => !savedUrls.has(asset.url))];
+    return [...savedMedia, ...optimizedInitialMediaAssets.filter((asset) => !savedUrls.has(asset.url))];
   });
 
   // Sync to localStorage

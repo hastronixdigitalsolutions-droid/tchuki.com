@@ -17,7 +17,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const root = document.documentElement;
     root.classList.add('light');
     root.classList.remove('dark');
-    document.body.className = 'bg-[#F6F8F6] text-[#17231D] font-sans antialiased';
+    document.body.className = 'bg-white text-[#18251E] font-sans antialiased';
   }, [theme]);
 
   const toggleTheme = () => undefined;

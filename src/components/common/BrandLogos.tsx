@@ -9,7 +9,7 @@ interface LogoProps {
 export const TchukiGroupLogo: React.FC<LogoProps> = ({ className = 'h-10 w-auto' }) => {
   return (
     <img
-      src={getAssetUrl('/assets/aistudio/Tchuki_Group_Eco-Tech_Logo_b371a75d.png')}
+      src={getAssetUrl('/assets/aistudio/Tchuki_Group_Eco-Tech_Logo_b371a75d.webp')}
       alt="Tchuki Group"
       className={`object-contain ${className}`}
       onError={(e) => {

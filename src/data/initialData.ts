@@ -42,7 +42,7 @@ export const initialBusinesses: Business[] = [
     full_description: 'Tchuki Farms is your trusted livestock supplier and agricultural partner in Malawi. We connect farmers with quality livestock (Cattle, Goats, Sheep, Pigs, Chickens and other poultry) to support farming, business growth, and food production. In addition, Tchuki Farms supplies BioKash Organic Fertilizer, certified crop and tree seedlings, farm inputs, advisory support, and maize sheller hire.',
     logo_url: '/assets/tchuki_farms_logo.jpg',
     cover_image_url: '/assets/tchuki-farms-livestock.jpg',
-    brand_color: '#16a34a', // emerald green
+    brand_color: '#1D6845',
     email: 'tchukifarms@gmail.com',
     phone: '+265 986 611 989',
     website_url: 'https://tchuki.com/businesses/tchuki-farms',
@@ -75,7 +75,7 @@ export const initialBusinesses: Business[] = [
     full_description: 'Tchuki Digital (incorporating Tchuki Media House) builds scalable digital infrastructure and creative solutions for forward-thinking enterprises, agribusinesses, and institutions. From enterprise ERP systems and mobile platforms to AI workflow automation and brand identities, we craft technology that delivers measurable real-world outcomes.',
     logo_url: '/assets/tchuki_digital_logo.png',
     cover_image_url: '/assets/tchuki_digital_studio_1792796708817.jpg',
-    brand_color: '#2563eb', // royal blue
+    brand_color: '#1D6845',
     email: 'tchukimediahouse@gmail.com',
     phone: '+265 986 611 989',
     website_url: 'https://tchuki.com/businesses/tchuki-digital',

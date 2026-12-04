@@ -28,7 +28,7 @@ export const AdminBusinesses: React.FC = () => {
         logo_url: editingBiz.logo_url || '/assets/aistudio/Tchuki_Group_Eco-Tech_Logo_b371a75d.png',
         cover_image_url:
           editingBiz.cover_image_url || '/assets/tchuki_farms_field_1792796708179.jpg',
-        brand_color: editingBiz.brand_color || '#10b981',
+        brand_color: editingBiz.brand_color || '#1D6845',
         email: editingBiz.email || 'tchukimediahouse@gmail.com',
         phone: editingBiz.phone || '+265 986 611 989',
         display_order: editingBiz.display_order || businesses.length + 1,
@@ -63,7 +63,7 @@ export const AdminBusinesses: React.FC = () => {
               category: '',
               short_description: '',
               full_description: '',
-              brand_color: '#10b981',
+              brand_color: '#1D6845',
               email: 'tchukimediahouse@gmail.com',
               phone: '+265 986 611 989',
               status: 'published',
